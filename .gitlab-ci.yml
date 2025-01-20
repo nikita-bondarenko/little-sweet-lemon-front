@@ -15,7 +15,7 @@ build_gatsby:
   tags:
     - deploy
   script:
-    - npm ci
+    - npm ci --force
     - npm run build
   artifacts:
     paths:
