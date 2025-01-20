@@ -49,7 +49,7 @@ deploy_production:
 
   script:
     # Для копирования используем scp или rsync (кому что удобнее)
-    - scp -r public/ "$DEPLOY_USER"@"$DEPLOY_HOST":"$DEPLOY_PATH"
+    - scp -r public/* "$DEPLOY_USER"@"$DEPLOY_HOST":"$DEPLOY_PATH"
 
   # Опционально: ограничить ветку, с которой идёт деплой (например, main/master)
   only:
