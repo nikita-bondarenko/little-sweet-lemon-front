@@ -1,0 +1,19 @@
+
+
+.body {
+
+    @apply flex items-center gap-[33px]
+     gap-[23px]
+}
+
+ .text {
+    @apply text-[29px] block
+     text-[22px]
+
+}
+
+ .icon {
+    @apply w-[40px] h-[40px]
+     w-[32px]  h-[32px]
+}
+
