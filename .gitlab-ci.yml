@@ -12,6 +12,8 @@ cache:
 # Стадия сборки
 build_gatsby:
   stage: build
+  tags:
+    - deploy
   script:
     - npm ci
     - npm run build
@@ -22,7 +24,8 @@ build_gatsby:
 # Стадия деплоя
 deploy_production:
   stage: deploy
-
+  tags:
+    - deploy
   # Данный блок выполняется перед скриптом деплоя, чтобы
   # подготовить SSH-клиент и залить наш приватный ключ
   before_script:
