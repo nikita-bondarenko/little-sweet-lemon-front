@@ -1,12 +1,53 @@
+image: node:18
+
 stages:
+  - build
   - deploy
 
-deploy:
+# Кэшируем node_modules, чтобы ускорять повторные сборки
+cache:
+  paths:
+    - node_modules/
+
+# Стадия сборки
+build_gatsby:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - public
+
+# Стадия деплоя
+deploy_production:
   stage: deploy
-  tags:
-    - deploy  # Тег вашего Runner-а
-  image: alpine:latest
+
+  # Данный блок выполняется перед скриптом деплоя, чтобы
+  # подготовить SSH-клиент и залить наш приватный ключ
+  before_script:
+    # Устанавливаем SSH-клиент, если он отсутствует в образе
+    - apt-get update -y
+    - apt-get install -y openssh-client
+
+    # Запускаем ssh-agent
+    - eval $(ssh-agent -s)
+
+    # Добавляем приватный ключ из переменной CI/CD (SSH_PRIVATE_KEY)
+    # (В настройках проекта GitLab -> Settings -> CI/CD -> Variables
+    #  нужно создать переменную SSH_PRIVATE_KEY и вставить туда ключ)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+
+    # Создаём папку ~/.ssh и добавляем хост в known_hosts,
+    # чтобы не было интерактивных запросов при первом подключении
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
 
   script:
-    - |
-      echo "Hello World"
+    # Для копирования используем scp или rsync (кому что удобнее)
+    - scp -r public/ "$DEPLOY_USER"@"$DEPLOY_HOST":"$DEPLOY_PATH"
+
+  # Опционально: ограничить ветку, с которой идёт деплой (например, main/master)
+  only:
+    - main
