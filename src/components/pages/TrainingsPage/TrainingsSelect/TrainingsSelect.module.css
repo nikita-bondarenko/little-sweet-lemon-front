@@ -121,9 +121,9 @@
 }
 
 .screen {
-@apply transition-all h-[2190px] block duration-500 overflow-hidden  relative after:absolute after:bottom-0 after:right-0 after:left-0 after:[background:linear-gradient(180deg,rgba(255,255,255,0.00)0%,#FFF_100%)] after:h-[100px] after:transition-all
-    xl:h-[2374px] mx-[-20px]
-    md:h-[1380px]
+@apply transition-all max-h-[2190px] block duration-500 overflow-hidden  relative after:absolute after:bottom-0 after:right-0 after:left-0 after:[background:linear-gradient(180deg,rgba(255,255,255,0.00)0%,#FFF_100%)] after:h-[100px] after:transition-all
+    xl:max-h-[2374px] mx-[-20px]
+    md:max-h-[1380px]
 }
 
 .screen.open {

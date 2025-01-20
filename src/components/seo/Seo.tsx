@@ -6,10 +6,11 @@ interface SeoProps {
     url: string,
     description: string,
     title: string,
-    favicon: string
+    favicon: string,
+    noindex?: boolean
 }
 
-const Seo = ({ url, description, title, favicon }: SeoProps) => {
+const Seo = ({ url, description, title, favicon, noindex }: SeoProps) => {
 
     return (
         <>
@@ -17,6 +18,7 @@ const Seo = ({ url, description, title, favicon }: SeoProps) => {
             <meta charSet="UTF-8" />
             <meta content="width=device-width, user-scalable=no" />
             <meta httpEquiv="X-UA-Compatible" content="ie=edge" />
+            {noindex ? <meta name="robots" content="noindex"></meta> : ''}
             <title>{title}</title>
             <meta name="description"
                 content={description || ''} />
