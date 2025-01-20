@@ -1,0 +1,12 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags:
+    - deploy  # Тег вашего Runner-а
+  image: alpine:latest
+
+  script:
+    - |
+      echo "Hello World"
