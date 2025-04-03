@@ -32,7 +32,7 @@ const TrainingsPage: React.FC<PageProps<Queries.TrainingsPageQuery>> = ({ data }
       <TrainingsSelect></TrainingsSelect>
       <section className="container-new">
       <iframe
-         src={"https://pay.cryptomus.com/widget/2008a5ef-953d-41bd-8847-29fe39be1477"}
+         src={"https://pay.heleket.com/widget/2008a5ef-953d-41bd-8847-29fe39be1477"}
          height={"256px"}
          width={"504px"}
        ></iframe>
