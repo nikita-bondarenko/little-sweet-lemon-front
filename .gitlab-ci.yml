@@ -57,3 +57,9 @@ deploy_production:
   # Опционально: ограничить ветку, с которой идёт деплой (например, main/master)
   only:
     - main
+
+job_debug:
+  script:
+    - wget https://hub.docker.com/ || curl -I https://hub.docker.com/
+    - nslookup hub.docker.com
+    - echo "My IP:"; wget -qO- ifconfig.me
