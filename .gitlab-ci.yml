@@ -1,8 +1,4 @@
 image: node:18
-
-before_script:
-  - echo "$DOCKER_PASSWORD" | docker login --username "$DOCKER_USERNAME" --password-stdin
-
 stages:
   - build
   - deploy
@@ -57,9 +53,3 @@ deploy_production:
   # Опционально: ограничить ветку, с которой идёт деплой (например, main/master)
   only:
     - main
-
-job_debug:
-  script:
-    - wget https://hub.docker.com/ || curl -I https://hub.docker.com/
-    - nslookup hub.docker.com
-    - echo "My IP:"; wget -qO- ifconfig.me
