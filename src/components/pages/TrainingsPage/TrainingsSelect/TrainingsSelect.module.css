@@ -11,7 +11,7 @@
 }
 
 .list {
-    @apply grid grid-cols-12 gap-x-[10px] gap-y-[28px] pb-[64px] overflow-visible  px-[10px]
+    @apply absolute top-0 left-0 w-full grid grid-cols-12 gap-x-[10px] gap-y-[28px] pb-[64px] overflow-visible  px-[10px]
     xl:gap-0 xl:pb-[32px] xl:mx-[0px]
     md:pb-[20px]
 }
@@ -121,9 +121,9 @@
 }
 
 .screen {
-@apply transition-all max-h-[2190px] block duration-500 overflow-hidden  relative after:absolute after:bottom-0 after:right-0 after:left-0 after:[background:linear-gradient(180deg,rgba(255,255,255,0.00)0%,#FFF_100%)] after:h-[100px] after:transition-all
-    xl:max-h-[2374px] mx-[-20px]
-    md:max-h-[1380px]
+@apply transition-[height] duration-700 min-h-[1000px] block overflow-hidden  relative after:transition-opacity after:delay-500 after:absolute after:bottom-[-2px] after:right-0 after:left-0 after:[background:linear-gradient(180deg,rgba(255,255,255,0.00)0%,#FFF_100%)] after:h-[100px] 
+    xl:min-h-[700px] mx-[-20px]
+    md:min-h-[500px]
 }
 
 .screen.open {
