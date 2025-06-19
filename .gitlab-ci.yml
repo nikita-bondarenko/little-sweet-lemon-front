@@ -58,8 +58,3 @@ deploy_production:
   only:
     - main
 
-job_debug:
-  script:
-    - wget https://hub.docker.com/ || curl -I https://hub.docker.com/
-    - nslookup hub.docker.com
-    - echo "My IP:"; wget -qO- ifconfig.me
